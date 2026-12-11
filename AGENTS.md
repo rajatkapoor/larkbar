@@ -39,5 +39,7 @@ Follow [RELEASING.md](RELEASING.md). In short: bump `MARKETING_VERSION` and
 `scripts/release.sh --publish`. It notarizes, signs the zip for Sparkle, writes `appcast.xml`,
 pushes, and creates the GitHub release. Installed copies are offered whatever the latest release's
 `appcast.xml` points to. Never generate a new Sparkle key.
+Machine-specific release values (signing certificate, notary profile) live in
+`RELEASING.local.md` when it exists; it is excluded from git, so never commit or quote it publicly.
 
 Commits go straight to `main`. Don't bump versions, release or push unless the user asks.
