@@ -147,9 +147,27 @@ final class HollylandHID: @unchecked Sendable {
         }
     }
 
+    /// Reads the HID devices straight from the IORegistry on every call.
+    ///
+    /// The manager's own device set (`IOHIDManagerCopyDevices`) can hold on to dead handles or miss
+    /// the receiver after an unplug and replug, leaving LarkBar stuck on "not plugged in" while the
+    /// receiver is clearly attached. The registry is the source of truth, so the manager is only
+    /// used for plug notifications.
     private func hidDevices() -> [IOHIDDevice] {
-        guard let set = IOHIDManagerCopyDevices(manager) as? Set<IOHIDDevice> else { return [] }
-        return Array(set)
+        guard let matching = IOServiceMatching(kIOHIDDeviceKey) as NSMutableDictionary? else { return [] }
+        matching[kIOHIDVendorIDKey] = LarkModel.vendorID
+        var iterator: io_iterator_t = 0
+        guard IOServiceGetMatchingServices(kIOMainPortDefault, matching, &iterator) == KERN_SUCCESS else { return [] }
+        defer { IOObjectRelease(iterator) }
+
+        var devices: [IOHIDDevice] = []
+        while case let service = IOIteratorNext(iterator), service != 0 {
+            if let device = IOHIDDeviceCreate(kCFAllocatorDefault, service) {
+                devices.append(device)
+            }
+            IOObjectRelease(service)
+        }
+        return devices
     }
 
     private func locationID(of device: IOHIDDevice) -> Int { intProperty(device, kIOHIDLocationIDKey) }

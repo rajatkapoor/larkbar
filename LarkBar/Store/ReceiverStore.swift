@@ -34,15 +34,29 @@ final class ReceiverStore {
     private static let logger = Logger(subsystem: "com.ubiqapps.larkbar", category: "Receiver")
     private let hid = HollylandHID()
     private var isRefreshing = false
+    /// Set when a refresh is asked for while one is running, so it runs again afterwards instead
+    /// of being dropped (a replug landing mid-refresh used to be lost).
+    private var needsRefresh = false
     #if DEBUG
     /// Debug snapshots: stop reading the real receiver so made-up state stays on screen.
     fileprivate var debugFrozen = false
     #endif
     private var pollTask: Task<Void, Never>?
+    private var settleTask: Task<Void, Never>?
 
     init() {
         hid.onDevicesChanged = { [weak self] in
-            Task { await self?.refresh() }
+            guard let self else { return }
+            Task { await self.refresh() }
+            // A freshly plugged receiver can take a moment before its control interface answers.
+            settleTask?.cancel()
+            settleTask = Task { [weak self] in
+                for delay in [1, 3] {
+                    try? await Task.sleep(for: .seconds(delay))
+                    guard !Task.isCancelled else { return }
+                    await self?.refresh()
+                }
+            }
         }
     }
 
@@ -105,10 +119,20 @@ final class ReceiverStore {
         #if DEBUG
         if debugFrozen { return }
         #endif
-        guard !isRefreshing, pendingChanges == 0 else { return }
+        guard pendingChanges == 0 else { return }
+        guard !isRefreshing else {
+            needsRefresh = true
+            return
+        }
         isRefreshing = true
         defer { isRefreshing = false }
+        repeat {
+            needsRefresh = false
+            await readReceiver()
+        } while needsRefresh && pendingChanges == 0
+    }
 
+    private func readReceiver() async {
         let hid = hid
         let devices = await Task.detached(priority: .utility) { hid.devices() }.value
         // Prefer a receiver we can control over some other Hollyland accessory.
