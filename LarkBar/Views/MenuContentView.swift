@@ -33,7 +33,7 @@ struct MenuContentView: View {
             .padding(14)
 
             Divider()
-            FooterMenu(micsOn: store.status?.connectedTransmitters ?? [])
+            FooterMenu(micsOn: store.status?.connectedTransmitters ?? [], lowBatteryAlerts: store.lowBatteryAlerts)
                 .padding(5)
         }
         .frame(width: 340)

@@ -25,6 +25,7 @@ final class ReceiverStore {
     private(set) var pendingChanges = 0
     /// Voice levels from the receiver's audio input, shown while the menu is open.
     let meter = InputLevelMeter()
+    let lowBatteryAlerts = LowBatteryAlerts()
 
     /// Polls quickly while the menu is open so mics powering on or off show up promptly.
     var isMenuOpen = false {
@@ -161,6 +162,7 @@ final class ReceiverStore {
         switch result {
         case let .success(status):
             state = .connected(device, status)
+            lowBatteryAlerts.check(status.transmitters)
             if firmwareVersion == nil {
                 firmwareVersion = await Task.detached(priority: .utility) { hid.firmwareVersion(of: device) }.value
             }

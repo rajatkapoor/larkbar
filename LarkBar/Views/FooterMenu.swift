@@ -17,11 +17,12 @@ enum AppLinks {
 struct FooterMenu: View {
     /// Mics that are on, so the menu bar previews match what the menu bar will show.
     let micsOn: [Transmitter]
+    let lowBatteryAlerts: LowBatteryAlerts
 
     @AppStorage(MenuBarStyle.storageKey) private var menuBarStyle = MenuBarStyle.battery
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginItemError: String?
-    private var updater = Updater.shared
+    private let updater = Updater.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -32,6 +33,15 @@ struct FooterMenu: View {
             MenuToggleRow(title: "Open at Login", isOn: Binding(get: { launchAtLogin }, set: { setLaunchAtLogin($0) }))
             if let loginItemError {
                 Text(loginItemError)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 9)
+            }
+            MenuToggleRow(title: "Low Battery Alerts", isOn: Binding(
+                get: { lowBatteryAlerts.isEnabled },
+                set: { enabled in Task { await lowBatteryAlerts.setEnabled(enabled) } }))
+            if let error = lowBatteryAlerts.permissionError {
+                Text(error)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 9)

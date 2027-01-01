@@ -9,6 +9,7 @@ settings without your phone or the LarkSound app.
 - Detects which Hollyland receiver is plugged in, and notices when you plug it in or pull it out.
 - Battery level and on/off state for every mic.
 - Live voice level bars, so you can see each mic picking you up (optional, see below).
+- Optional notification when a mic's battery drops to 20%, and again at 10%.
 - A mute button for each mic.
 - Gain, noise cancelling, EQ, reverb, and mono/stereo. These are receiver settings shared by
   all mics; the Lark doesn't support different sound settings per mic.

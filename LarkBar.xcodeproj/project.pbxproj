@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		06131DA20FB2CB38F49EDF34 /* LarkBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA55C5BB5C3BC529F9083814 /* LarkBarApp.swift */; };
 		07F239D6565D4160E5A6942B /* LarkProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34761829B7012EB6C66886C8 /* LarkProtocol.swift */; };
+		0CD2EDF6F7C5692F8B60EBF7 /* LowBatteryTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F6CB9F4464A41E7C75120FA /* LowBatteryTrackerTests.swift */; };
 		0F58D9B08952B5FBEC8A1997 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCC2EA8B0147DE75573C48A9 /* Assets.xcassets */; };
 		0F6E46E66651C5CD618C6118 /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E92B4A91091FFECE718563 /* MenuContentView.swift */; };
 		14D1F79F8B9D50CAB6BCB0BA /* ReceiverStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5303E6139D2322CC69C4CE26 /* ReceiverStatus.swift */; };
@@ -17,6 +18,7 @@
 		3786218D503080DC42C3F743 /* InputLevelMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0B0336D5A79171CF2AAF6C /* InputLevelMeter.swift */; };
 		9EA5A6CC59B198A5DBEA739C /* ReceiverControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4089B4FF83D3875F3E358412 /* ReceiverControls.swift */; };
 		B794E6604724CC312858684C /* LarkModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E55E141ACB702B1847B97E /* LarkModel.swift */; };
+		C7F937227A35D3DE8807095B /* LowBatteryAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F4C50E54BEB4B90BA0E43D8 /* LowBatteryAlerts.swift */; };
 		D0CA93599B24DE7D42A8C49D /* FooterMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74492FF6D9AEFE8270A580CA /* FooterMenu.swift */; };
 		D3DF9B98E91D3D6F65B0B887 /* DebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45548C202DC278B4D5A608B8 /* DebugSnapshot.swift */; };
 		D800568FFD50F607C106F0E1 /* LarkProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61FE587022C695F3F021753 /* LarkProtocolTests.swift */; };
@@ -36,6 +38,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0F4C50E54BEB4B90BA0E43D8 /* LowBatteryAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LowBatteryAlerts.swift; sourceTree = "<group>"; };
 		1C2512CD412160FD66A90E8C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		34761829B7012EB6C66886C8 /* LarkProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LarkProtocol.swift; sourceTree = "<group>"; };
 		39E92B4A91091FFECE718563 /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
@@ -50,6 +53,7 @@
 		8E58227B7A2FED2836A8022D /* LarkBar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LarkBar.entitlements; sourceTree = "<group>"; };
 		94E3FA8D64414038BA32228A /* LarkBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LarkBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A7A3CEF55772B2568CBC8E5 /* ReceiverStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiverStore.swift; sourceTree = "<group>"; };
+		9F6CB9F4464A41E7C75120FA /* LowBatteryTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LowBatteryTrackerTests.swift; sourceTree = "<group>"; };
 		AA6E042D0E9E85802C0CEABA /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
 		BA55C5BB5C3BC529F9083814 /* LarkBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LarkBarApp.swift; sourceTree = "<group>"; };
 		CCC2EA8B0147DE75573C48A9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -114,6 +118,7 @@
 		BEBFD37532B02ED81D02BEBE /* Store */ = {
 			isa = PBXGroup;
 			children = (
+				0F4C50E54BEB4B90BA0E43D8 /* LowBatteryAlerts.swift */,
 				9A7A3CEF55772B2568CBC8E5 /* ReceiverStore.swift */,
 			);
 			path = Store;
@@ -123,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				F61FE587022C695F3F021753 /* LarkProtocolTests.swift */,
+				9F6CB9F4464A41E7C75120FA /* LowBatteryTrackerTests.swift */,
 			);
 			path = LarkBarTests;
 			sourceTree = "<group>";
@@ -257,6 +263,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D800568FFD50F607C106F0E1 /* LarkProtocolTests.swift in Sources */,
+				0CD2EDF6F7C5692F8B60EBF7 /* LowBatteryTrackerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,6 +278,7 @@
 				06131DA20FB2CB38F49EDF34 /* LarkBarApp.swift in Sources */,
 				B794E6604724CC312858684C /* LarkModel.swift in Sources */,
 				07F239D6565D4160E5A6942B /* LarkProtocol.swift in Sources */,
+				C7F937227A35D3DE8807095B /* LowBatteryAlerts.swift in Sources */,
 				2A97E2EAAAFDE03303227927 /* MenuBarLabel.swift in Sources */,
 				0F6E46E66651C5CD618C6118 /* MenuContentView.swift in Sources */,
 				9EA5A6CC59B198A5DBEA739C /* ReceiverControls.swift in Sources */,
