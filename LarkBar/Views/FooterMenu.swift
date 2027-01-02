@@ -21,7 +21,7 @@ struct FooterMenu: View {
     @AppStorage(MenuBarStyle.storageKey) private var menuBarStyle = MenuBarStyle.battery
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginItemError: String?
-    private var updater = Updater.shared
+    private let updater = Updater.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {

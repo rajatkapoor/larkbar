@@ -156,6 +156,9 @@ fi
 # --- Sparkle appcast --------------------------------------------------------------------------
 # Installed copies check releases/latest/download/appcast.xml daily. The zip is signed with the
 # EdDSA key in the login keychain (Sparkle account "larkbar"; backup in the Passwords app).
+# Unsigned builds skip this: only the maintainer has the key.
+FILES=("$DMG" "$ZIP" "$OUT/SHA256SUMS.txt")
+if [ "$SIGN" = 1 ]; then
 step "Signing the update for Sparkle"
 SPARKLE_BIN="$ROOT/build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin"
 SIG_ATTRS="$("$SPARKLE_BIN/sign_update" --account larkbar "$ZIP")"
@@ -179,6 +182,8 @@ cat > "$OUT/appcast.xml" <<EOF
   </channel>
 </rss>
 EOF
+FILES+=("$OUT/appcast.xml")
+fi
 
 (cd "$OUT" && shasum -a 256 "$(basename "$DMG")" "$(basename "$ZIP")" > SHA256SUMS.txt)
 
@@ -195,9 +200,9 @@ if [ "$PUBLISH" = 1 ]; then
   [ -f "$NOTES" ] || fail "Write the release notes in $NOTES first."
   git push origin HEAD
   if gh release view "v$VERSION" >/dev/null 2>&1; then
-    gh release upload "v$VERSION" "$DMG" "$ZIP" "$OUT/SHA256SUMS.txt" "$OUT/appcast.xml" --clobber
+    gh release upload "v$VERSION" "${FILES[@]}" --clobber
   else
-    gh release create "v$VERSION" "$DMG" "$ZIP" "$OUT/SHA256SUMS.txt" "$OUT/appcast.xml" \
+    gh release create "v$VERSION" "${FILES[@]}" \
       --title "LarkBar $VERSION" --notes-file "$NOTES" --target "$(git rev-parse HEAD)"
   fi
 fi
