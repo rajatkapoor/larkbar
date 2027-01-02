@@ -37,7 +37,7 @@ struct MenuBarLabel: View {
         case .connecting, .failed: return "mic"
         case let .connected(_, status):
             if status.transmitters.contains(where: \.isLow) { return "mic.badge.xmark" }
-            return status.connectedTransmitters.isEmpty ? "mic" : "mic.fill"
+            return status.connectedTransmitters.isEmpty ? "mic.slash" : "mic.fill"
         }
     }
 
