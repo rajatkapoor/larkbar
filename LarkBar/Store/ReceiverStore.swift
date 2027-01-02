@@ -28,7 +28,7 @@ final class ReceiverStore {
 
     /// Polls quickly while the menu is open so mics powering on or off show up promptly.
     var isMenuOpen = false {
-        didSet { if isMenuOpen { Task { await refresh() } } }
+        didSet { if isMenuOpen, !oldValue { Task { await refresh() } } }
     }
 
     private static let logger = Logger(subsystem: "com.ubiqapps.larkbar", category: "Receiver")

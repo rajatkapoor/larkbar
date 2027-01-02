@@ -18,6 +18,7 @@
 		9EA5A6CC59B198A5DBEA739C /* ReceiverControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4089B4FF83D3875F3E358412 /* ReceiverControls.swift */; };
 		B794E6604724CC312858684C /* LarkModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E55E141ACB702B1847B97E /* LarkModel.swift */; };
 		D0CA93599B24DE7D42A8C49D /* FooterMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74492FF6D9AEFE8270A580CA /* FooterMenu.swift */; };
+		D2307A989A2B9474A47C3412 /* WindowVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = B68CF1DE385C67EE9D74A044 /* WindowVisibility.swift */; };
 		D3DF9B98E91D3D6F65B0B887 /* DebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45548C202DC278B4D5A608B8 /* DebugSnapshot.swift */; };
 		D800568FFD50F607C106F0E1 /* LarkProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61FE587022C695F3F021753 /* LarkProtocolTests.swift */; };
 		D880E704F0B5B2190432A341 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA6E042D0E9E85802C0CEABA /* Updater.swift */; };
@@ -51,6 +52,7 @@
 		94E3FA8D64414038BA32228A /* LarkBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LarkBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A7A3CEF55772B2568CBC8E5 /* ReceiverStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiverStore.swift; sourceTree = "<group>"; };
 		AA6E042D0E9E85802C0CEABA /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
+		B68CF1DE385C67EE9D74A044 /* WindowVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowVisibility.swift; sourceTree = "<group>"; };
 		BA55C5BB5C3BC529F9083814 /* LarkBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LarkBarApp.swift; sourceTree = "<group>"; };
 		CCC2EA8B0147DE75573C48A9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F3E55E141ACB702B1847B97E /* LarkModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LarkModel.swift; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 				74492FF6D9AEFE8270A580CA /* FooterMenu.swift */,
 				39E92B4A91091FFECE718563 /* MenuContentView.swift */,
 				4089B4FF83D3875F3E358412 /* ReceiverControls.swift */,
+				B68CF1DE385C67EE9D74A044 /* WindowVisibility.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -277,6 +280,7 @@
 				14D1F79F8B9D50CAB6BCB0BA /* ReceiverStatus.swift in Sources */,
 				F27FFE23C0D81F99D4AA76A5 /* ReceiverStore.swift in Sources */,
 				D880E704F0B5B2190432A341 /* Updater.swift in Sources */,
+				D2307A989A2B9474A47C3412 /* WindowVisibility.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

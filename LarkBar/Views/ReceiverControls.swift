@@ -77,8 +77,9 @@ struct ReceiverControls: View {
                 }
             }
             .padding(.top, 2)
-            .task(id: store.device?.usbID) {
-                guard let usbID = store.device?.usbID else { return }
+            .task(id: store.isMenuOpen ? store.device?.usbID : nil) {
+                // The view can outlive the window on screen, so listen only while the menu is open.
+                guard store.isMenuOpen, let usbID = store.device?.usbID else { return }
                 await meter.start(usbID: usbID)
                 while !Task.isCancelled {
                     meter.poll()
